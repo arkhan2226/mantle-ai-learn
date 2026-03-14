@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MantleAI Learn — Interactive Web3 Tutor</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+            <rect x="3" y="3" width="24" height="24" rx="6" stroke="url(#lgrad)" stroke-width="2" fill="none"/>
+            <path d="M9 12l3 3 9-9" stroke="url(#lgrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M9 20h12" stroke="url(#lgrad)" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+            <path d="M9 24h8" stroke="url(#lgrad)" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+            <defs>
+              <linearGradient id="lgrad" x1="0" y1="0" x2="30" y2="30">
+                <stop offset="0%" stop-color="#34d399"/>
+                <stop offset="100%" stop-color="#818cf8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">MantleAI</span>
+          <span class="logo-ai">Learn</span>
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="xp-display">
+        <span class="xp-icon">&#9889;</span>
+        <div class="xp-bar-wrapper">
+          <div class="xp-bar" id="xpBar" style="width: 0%"></div>
+        </div>
+        <span class="xp-text" id="xpText">0 XP</span>
+      </div>
+      <div class="level-badge" id="levelBadge">Novice</div>
+      <button class="btn-wallet" id="connectWallet" onclick="connectWallet()">
+        <span class="wallet-dot"></span>
+        Connect Wallet
+      </button>
+    </div>
+  </header>
+
+  <!-- Layout -->
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>Learning Path</h3>
+        <div class="progress-overview">
+          <span id="completedCount">0</span>/<span id="totalCount">16</span> lessons
+        </div>
+      </div>
+      <nav class="module-list" id="moduleList"></nav>
+      <div class="sidebar-wallet hidden" id="sidebarWallet">
+        <div class="sw-header">
+          <span class="sw-dot"></span>
+          <span class="sw-addr" id="swAddr"></span>
+        </div>
+        <div class="sw-stats">
+          <div class="sw-stat">
+            <span class="sw-stat-val" id="swXP">0</span>
+            <span class="sw-stat-label">Total XP</span>
+          </div>
+          <div class="sw-stat">
+            <span class="sw-stat-val" id="swCompleted">0</span>
+            <span class="sw-stat-label">Lessons Done</span>
+          </div>
+          <div class="sw-stat">
+            <span class="sw-stat-val" id="swLevel">Novice</span>
+            <span class="sw-stat-label">Level</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+      <!-- Welcome Screen -->
+      <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-icon">&#128218;</div>
+        <h1 class="welcome-title">Welcome to <span class="gradient-text">MantleAI Learn</span></h1>
+        <p class="welcome-desc">Your AI-powered interactive tutor for mastering Web3 and Mantle Network. Learn at your own pace through conversational lessons and quizzes.</p>
+        <div class="welcome-modules">
+          <div class="welcome-module" onclick="selectLesson('1-1')">
+            <span class="wm-icon">&#127760;</span>
+            <div class="wm-info">
+              <strong>Blockchain & Mantle 101</strong>
+              <span>Start with the basics</span>
+            </div>
+            <span class="wm-arrow">&#8594;</span>
+          </div>
+          <div class="welcome-module" onclick="selectLesson('2-1')">
+            <span class="wm-icon">&#128091;</span>
+            <div class="wm-info">
+              <strong>Wallets & Transactions</strong>
+              <span>Setup and use MetaMask</span>
+            </div>
+            <span class="wm-arrow">&#8594;</span>
+          </div>
+          <div class="welcome-module" onclick="selectLesson('3-1')">
+            <span class="wm-icon">&#128220;</span>
+            <div class="wm-info">
+              <strong>Smart Contracts</strong>
+              <span>Understand on-chain programs</span>
+            </div>
+            <span class="wm-arrow">&#8594;</span>
+          </div>
+          <div class="welcome-module" onclick="selectLesson('4-1')">
+            <span class="wm-icon">&#128176;</span>
+            <div class="wm-info">
+              <strong>DeFi on Mantle</strong>
+              <span>Swap, lend, provide liquidity</span>
+            </div>
+            <span class="wm-arrow">&#8594;</span>
+          </div>
+          <div class="welcome-module" onclick="selectLesson('5-1')">
+            <span class="wm-icon">&#127959;</span>
+            <div class="wm-info">
+              <strong>Building on Mantle</strong>
+              <span>Deploy your first contract</span>
+            </div>
+            <span class="wm-arrow">&#8594;</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Screen -->
+      <div class="chat-screen hidden" id="chatScreen">
+        <div class="chat-header">
+          <button class="btn-back" onclick="goHome()">&#8592; Back</button>
+          <div class="chat-lesson-info">
+            <span class="chat-lesson-title" id="chatLessonTitle"></span>
+            <span class="chat-module-name" id="chatModuleName"></span>
+          </div>
+          <button class="btn-quiz" id="quizBtn" onclick="startQuiz()">&#128221; Take Quiz</button>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input-area">
+          <div class="chat-suggestions" id="chatSuggestions"></div>
+          <div class="chat-input-row">
+            <input type="text" id="chatInput" class="chat-input" placeholder="Ask your tutor anything..." onkeydown="if(event.key==='Enter')sendMessage()" />
+            <button class="btn-send" onclick="sendMessage()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Screen -->
+      <div class="quiz-screen hidden" id="quizScreen">
+        <div class="quiz-header">
+          <button class="btn-back" onclick="backToChat()">&#8592; Back to Lesson</button>
+          <h2 class="quiz-title">&#128221; Quiz Time!</h2>
+          <div class="quiz-progress" id="quizProgress">1 / 4</div>
+        </div>
+        <div class="quiz-content" id="quizContent"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <span>Built with AI for <strong>Mantle Network</strong></span>
+    <span class="footer-badge">
+      <span class="footer-dot"></span>
+      MantleAI Learn v1.0
+    </span>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
